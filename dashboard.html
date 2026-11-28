@@ -12,7 +12,7 @@
 <body>
   <background image="https://images.unsplash.com/photo-1682685790910-1f3e5c7b8d4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"></background>
   <main class="dashboard-box">
-          <nav class="glass-nav">
+             <nav class="glass-nav">
       <div class="nav-brand">vilmosweb<span>.hu</span></div>
       <ul class="nav-list">
         <li><a href="#" class="nav-link aktiv-link" data-tab="home" onclick="mutasd('home', this); return false;">Home</a></li>
@@ -21,9 +21,13 @@
         <li><a href="#" class="nav-link" data-tab="services" onclick="mutasd('services', this); return false;">Services</a></li>
         <li><a href="#" class="nav-link" data-tab="blog" onclick="mutasd('blog', this); return false;">Blog</a></li>
         <li><a href="#" class="nav-link" data-tab="contact" onclick="mutasd('contact', this); return false;">Contact</a></li>
-        <li id="user-status-badge" style="font-size: 0.85rem; color: #c084fc; padding: 6px 12px; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 999px;">
+        <li id="logged-user-badge" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: #e2e8f0; padding: 6px 14px; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 999px; white-space: nowrap; line-height: 1.2;">
           👤 Vendég
         </li>
+        <li><a href="index.html" onclick="sessionStorage.removeItem('vilmosweb_current_user')" class="nav-link logout-nav-btn">Kijelentkezés ↗</a></li>
+      </ul>
+    </nav>
+
                 <li id="logged-user-badge" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: #e2e8f0; padding: 6px 14px; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 999px; white-space: nowrap; line-height: 1.2;">
           👤 Vendég
         </li>
