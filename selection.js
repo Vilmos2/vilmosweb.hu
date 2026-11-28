@@ -183,7 +183,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (userBadge) {
     const currentUser = sessionStorage.getItem('vilmosweb_current_user') || 'Vendég';
     if (currentUser.toLowerCase() === 'admin') {
-      userBadge.textContent = '👑 Admin';
+      userBadge.textContent = '🛡️ Admin';
       userBadge.style.color = '#facc15';
       userBadge.style.borderColor = 'rgba(250, 204, 21, 0.4)';
       userBadge.style.background = 'rgba(250, 204, 21, 0.14)';
