@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vezérlőpult | vilmosweb.hu</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body>
+  <background image="https://images.unsplash.com/photo-1682685790910-1f3e5c7b8d4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"></background>
+  <main class="dashboard-box">
+    <nav class="glass-nav">
+      <div class="nav-brand">vilmosweb<span>.hu</span></div>
+      <ul class="nav-list">
+        <li><a href="#" class="nav-link aktiv-link" data-tab="home" onclick="mutasd('home', this); return false;">Home</a></li>
+        <li><a href="#" class="nav-link" data-tab="about" onclick="mutasd('about', this); return false;">About</a></li>
+        <li><a href="#" class="nav-link" data-tab="portfolio" onclick="mutasd('portfolio', this); return false;">Portfolio</a></li>
+        <li><a href="#" class="nav-link" data-tab="services" onclick="mutasd('services', this); return false;">Services</a></li>
+        <li><a href="#" class="nav-link" data-tab="blog" onclick="mutasd('blog', this); return false;">Blog</a></li>
+        <li><a href="#" class="nav-link" data-tab="contact" onclick="mutasd('contact', this); return false;">Contact</a></li>
+        <li><a href="index.html" class="nav-link logout-nav-btn">Kijelentkezés ↗</a></li>
+      </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="tab-tartalom aktiv">
+      <div class="home-hero">
+        <span class="badge">Üdvözöllek a vilmosweb.hu-n 👋</span>
+        <h1>Modern weboldalak és <span class="gradient-text">kreatív digitális</span> megoldások</h1>
+        <p class="hero-desc">
+          Szia! Vilmos vagyok. Egyedi, villámgyors és letisztult webes felületeket tervezek, amelyek minden eszközön tökéletesen működnek.
+        </p>
+        <div class="hero-buttons">
+          <a href="#" onclick="mutasd('portfolio'); return false;" class="cta-btn primary">Munkáim & Eszközök</a>
+          <a href="#" onclick="mutasd('contact'); return false;" class="cta-btn secondary">Kapcsolatfelvétel</a>
+        </div>
+      </div>
+
+      <div class="home-stats">
+        <div class="stat-box">
+          <h2>100%</h2>
+          <p>Reszponzív dizájn</p>
+        </div>
+        <div class="stat-box">
+          <h2>Egyedi</h2>
+          <p>Modern megjelenés</p>
+        </div>
+        <div class="stat-box">
+          <h2>Gyors</h2>
+          <p>Optimalizált működés</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="tab-tartalom">
+      <div class="section-header">
+        <h1>Rólam & A Küldetésem</h1>
+        <p>Ismerd meg, hogyan építek modern digitális élményeket.</p>
+      </div>
+      <div class="about-grid">
+        <div class="glass-card">
+          <h3>💻 Fejlesztői Szemlélet</h3>
+          <p>Hiszek abban, hogy egy jó weboldal nemcsak szép, hanem átlátható, gyors és felhasználóbarát is. Tiszta HTML, CSS és JavaScript alapokra építkezem.</p>
+        </div>
+        <div class="glass-card">
+          <h3>🎯 Fókuszban a Minőség</h3>
+          <p>Minden projektet egyedileg tervezek meg, figyelembe véve a legújabb UI/UX trendeket és a mobilbarát megjelenést.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / WORKSPACE SECTION -->
+    <section id="portfolio" class="tab-tartalom">
+      <!-- Lock Screen -->
+      <div id="workspace-lock" class="lock-screen">
+        <div class="lock-card">
+          <div class="lock-icon">🔒</div>
+          <h2>Privát Munkaterület</h2>
+          <p>Add meg a jelszót az eszközeid és gyorslinkjeid eléréséhez.</p>
+          <form onsubmit="feloldas(event)" class="lock-form">
+            <input type="password" id="workspace-pass" placeholder="Jelszó" required>
+            <button type="submit" class="cta-btn primary">Feloldás</button>
+          </form>
+          <span id="lock-error" class="lock-error"></span>
+        </div>
+      </div>
+
+      <!-- Unlocked Tools Area -->
+      <div id="workspace-content" class="workspace-content" style="display: none;">
+        <div class="workspace-header">
+          <div>
+            <h1>🛠️ Saját Munkaterület</h1>
+            <p>Fejlesztői segédeszközök, gyorslinkek és jegyzetek egy helyen.</p>
+          </div>
+          <button onclick="zarolas()" class="cta-btn danger">>>Zárolás<<</button>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Tool 1: Quick Links -->
+          <div class="tool-card">
+            <h3>⚡ Gyorslinkek</h3>
+            <div class="quick-links">
+              <a href="https://github.com" target="_blank" rel="noopener" class="tool-link">GitHub ↗</a>
+              <a href="https://google.com" target="_blank" rel="noopener" class="tool-link">Fonts ↗</a>
+              <a href="https://cssgradient.io" target="_blank" rel="noopener" class="tool-link">Gradient ↗</a>
+              <a href="https://tinypng.com" target="_blank" rel="noopener" class="tool-link">TinyPNG ↗</a>
+            </div>
+          </div>
+
+          <!-- Tool 2: Password Generator -->
+          <div class="tool-card">
+            <h3>🔑 Jelszó Generátor</h3>
+            <div class="gen-box" style="margin-top: 10px;">
+              <input type="text" id="gen-output" readonly value="Kattints a gombra">
+              <button onclick="jelszoGeneralas()" class="cta-btn primary" style="padding: 8px 12px;">Új</button>
+              <button onclick="jelszoMasolas()" class="cta-btn secondary" style="padding: 8px 12px;" title="Másolás">📋</button>
+            </div>
+          </div>
+
+          <!-- Tool 3: Color Picker & Hex Copy -->
+          <div class="tool-card">
+            <h3>🎨 Színválasztó</h3>
+            <div class="gen-box" style="margin-top: 10px; align-items: center;">
+              <input type="color" id="color-picker" value="#a855f7" oninput="szinFrissites(this.value)" style="width: 42px; height: 38px; padding: 2px; cursor: pointer;">
+              <input type="text" id="color-hex" readonly value="#A855F7">
+              <button onclick="szinMasolas()" class="cta-btn secondary" style="padding: 8px 12px;" title="HEX másolása">📋</button>
+            </div>
+          </div>
+
+          <!-- Tool 4: PX to REM Converter -->
+          <div class="tool-card">
+            <h3>📐 PX → REM Átváltó</h3>
+            <div class="gen-box" style="margin-top: 10px; align-items: center;">
+              <input type="number" id="px-input" value="16" oninput="pxToRem()" placeholder="px" style="width: 75px;">
+              <span style="font-size: 13px; opacity: 0.8;">px =</span>
+              <input type="text" id="rem-output" readonly value="1rem">
+              <button onclick="remMasolas()" class="cta-btn secondary" style="padding: 8px 12px;" title="REM másolása">📋</button>
+            </div>
+          </div>
+
+          <!-- Tool 5: Auto-Saving Scratchpad (Spans 2 columns) -->
+          <div class="tool-card span-2" style="display: flex; flex-direction: column; min-height: 0;">
+            <div class="notes-header">
+              <h3>📝 Gyorsjegyzet (Automatikus mentés)</h3>
+              <span id="save-status" class="save-status">Mentve</span>
+            </div>
+            <textarea id="workspace-notes" placeholder="Írd ide a teendőket, kódrészleteket vagy ötleteket..."></textarea>
+          </div>
+        </div>
+
+                  <!-- Tool 5: Glassmorphism CSS Generator -->
+          <div class="tool-card">
+            <h3>🪟 Glassmorphism Generátor</h3>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #94a3b8;">
+                <span>Blur:</span>
+                <input type="range" id="glass-blur" min="0" max="32" value="16" oninput="glassFrissites()" style="flex: 1; accent-color: #a855f7;">
+                <span id="glass-blur-val">16px</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #94a3b8;">
+                <span>Átlátszóság:</span>
+                <input type="range" id="glass-alpha" min="0.02" max="0.40" step="0.02" value="0.06" oninput="glassFrissites()" style="flex: 1; accent-color: #a855f7;">
+                <span id="glass-alpha-val">0.06</span>
+              </div>
+              <div class="gen-box">
+                <input type="text" id="glass-output" readonly value="backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.06);">
+                <button onclick="glassMasolas()" class="cta-btn secondary" style="padding: 8px 12px;" title="CSS másolása">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 6: Text / Word & Character Counter -->
+          <div class="tool-card">
+            <h3>🔤 Karakter & Szószámláló</h3>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+              <input type="text" id="counter-input" placeholder="Írj vagy illessz be szöveget..." oninput="szovegSzamolas()">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #cbd5e1; padding: 4px 2px;">
+                <span>Karakter: <strong id="char-count" style="color: #c084fc;">0</strong></span>
+                <span>Szóköz nélkül: <strong id="char-nospace" style="color: #60a5fa;">0</strong></span>
+                <span>Szó: <strong id="word-count" style="color: #4ade80;">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+                    <!-- Tool: QR Code Generator -->
+          <div class="tool-card">
+            <h3>📱 QR Kód Generátor</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+              <div class="gen-box">
+                <input type="text" id="qr-input" placeholder="https://vilmosweb.hu" value="https://vilmosweb.hu">
+                <button onclick="qrGeneralas()" class="cta-btn primary" style="padding: 8px 12px;">Generál</button>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <img id="qr-image" src="https://qrserver.com" alt="QR Kód" style="width: 84px; height: 84px; border-radius: 6px; background: #fff; padding: 4px;">
+                <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; margin-left: 12px;">
+                  <span style="font-size: 0.8rem; color: #94a3b8;">Olvasd be telefonnal a gyors megnyitáshoz.</span>
+                  <button onclick="qrLetoltes()" class="cta-btn secondary" style="padding: 6px 10px; font-size: 0.8rem;">⬇️ Letöltés (PNG)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+                    <!-- Tool: Auto-Saving To-Do Checklist -->
+          <div class="tool-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <h3 style="margin: 0;">✅ Teendők (To-Do)</h3>
+              <span id="todo-counter" style="font-size: 0.8rem; color: #c084fc; font-weight: 600;">0 / 0 kész</span>
+            </div>
+
+            <form onsubmit="todoHozzaadas(event)" class="gen-box" style="margin-bottom: 12px;">
+              <input type="text" id="todo-input" placeholder="Új feladat hozzáadása..." required>
+              <button type="submit" class="cta-btn primary" style="padding: 8px 14px;">+</button>
+            </form>
+
+            <ul id="todo-list" style="list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto; padding-right: 4px;"></ul>
+          </div>
+
+
+
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="tab-tartalom">
+      <div class="section-header">
+        <h1>Szolgáltatások</h1>
+        <p>Miben tudok segíteni neked vagy a vállalkozásodnak?</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>🌐 Weboldal Készítés</h3>
+          <p>Modern, reszponzív és gyors weboldalak tervezése és fejlesztése az alapoktól.</p>
+        </div>
+        <div class="service-card">
+          <h3>🎨 UI/UX Dizájn</h3>
+          <p>Letisztult, felhasználóbarát felületek és egyedi arculati elemek megalkotása.</p>
+        </div>
+        <div class="service-card">
+          <h3>⚡ Optimalizálás</h3>
+          <p>Meglévő oldalak sebességének növelése és keresőoptimalizálása.</p>
+        </div>
+         <div class="service-card">
+          <h3>📱 Reszponzív Mobilnézet</h3>
+          <p>Tökéletes megjelenés és kényelmes kezelhetőség mobilon, tableten és asztali gépen egyaránt.</p>
+        </div>
+        <div class="service-card">
+          <h3>🛡️ Karbantartás & Frissítés</h3>
+          <p>Folyamatos technikai támogatás, tartalomfrissítés és biztonsági ellenőrzés az elkészült oldalakhoz.</p>
+        </div>
+        <div class="service-card">
+          <h3>🚀 Landing Page & Portfólió</h3>
+          <p>Figyelemfelkeltő bemutatkozó oldalak, amelyek hatékonyan mutatják be vállalkozásodat vagy munkáidat.</p>
+        </div>
+
+
+      </div>
+    </section>
+
+    
+        <!-- BLOG SECTION -->
+    <section id="blog" class="tab-tartalom">
+      <div class="section-header">
+        <h1>Blog & Hírek</h1>
+        <p>Gondolatok a webfejlesztés és a dizájn világából.</p>
+      </div>
+      <div class="blog-layout">
+        <!-- Left side: Public Messages Feed -->
+        <div id="blog-feed" class="blog-feed">
+          <div class="glass-card blog-post">
+            <div class="post-meta">
+              <h3>Miért fontos a modern dizájn?</h3>
+              <span>2026. 11. 27.</span>
+            </div>
+            <p>Az első benyomás másodpercek alatt eldől. Nézzük meg, hogyan segít a glassmorphism és a letisztult tipográfia.</p>
+          </div>
+        </div>
+
+        <!-- Right side: Password-Protected Post Creator -->
+        <div class="glass-card blog-admin">
+          <!-- Locked State -->
+          <div id="blog-lock" class="blog-lock-box">
+            <h3>🔒 Új bejegyzés írása</h3>
+            <p>Add meg a jelszót új üzenet közzétételéhez.</p>
+            <form onsubmit="blogFeloldas(event)" class="lock-form" style="flex-direction: column;">
+              <input type="password" id="blog-pass" placeholder="Admin jelszó" required>
+              <button type="submit" class="cta-btn primary">Feloldás</button>
+            </form>
+            <span id="blog-lock-error" class="lock-error"></span>
+          </div>
+
+          <!-- Unlocked State (Hidden by default) -->
+          <div id="blog-editor" style="display: none; flex-direction: column; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Üzenet küldése</h3>
+              <button onclick="blogZarolas()" class="cta-btn danger" style="padding: 5px 10px; font-size: 12px;">Zárolás</button>
+            </div>
+            <form onsubmit="ujBlogUzenet(event)" style="display: flex; flex-direction: column; gap: 12px;">
+              <input type="text" id="blog-title" placeholder="Bejegyzés címe..." required>
+              <textarea id="blog-message" placeholder="Írd ide az üzeneted..." rows="5" required></textarea>
+              <button type="submit" class="cta-btn primary">Közzététel</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+                  <!-- CONTACT SECTION -->
+    <section id="contact" class="tab-tartalom">
+      <div class="section-header">
+        <h1></h1>
+        <p></p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Left Side: Contact Info Cards -->
+        <div class="contact-info">
+          <div class="glass-card">
+            <h3>📧 E-mail</h3>
+            <p>info@vilmosweb.hu</p>
+          </div>
+          <div class="glass-card">
+            <h3>⚡ Gyors Válaszidő</h3>
+            <p>Általában 24 órán belül válaszolok minden megkeresésre.</p>
+          </div>
+          <div class="glass-card">
+            <h3>🌐 Elérhetőség</h3>
+            <p>Online konzultáció és teljes körű webfejlesztés.</p>
+          </div>
+        </div>
+
+        <!-- Right Side: Contact Form -->
+        <div class="glass-card contact-form-card">
+          <h3>Üzenet küldése</h3>
+          <form id="contact-form" onsubmit="uzenetKuldes(event)" class="contact-form">
+            <input type="text" id="contact-name" placeholder="Neved" required>
+            <input type="email" id="contact-email" placeholder="E-mail címed" required>
+            <textarea id="contact-message" placeholder="Írd le röviden, miben segíthetek..." rows="5" required></textarea>
+            <button type="submit" class="cta-btn primary">Üzenet küldése</button>
+            <span id="contact-status" class="contact-status"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+  <script src="selection.js"></script>
+</body>
+</html>

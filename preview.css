@@ -1,0 +1,784 @@
+/* ==========================================
+   1. BASE & ANIMATED AURORA GRID BACKGROUND
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #020c09;
+    background-image: 
+        radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(6, 182, 212, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(4, 47, 46, 0.55) 0%, #020c09 100%),
+        linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    color: #f0fdf4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. TOP HEADER (.doctype)
+   ========================================== */
+.doctype {
+    text-align: center;
+    margin-bottom: 1.8rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.doctype h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+}
+
+.doctype h1 span {
+    background: linear-gradient(135deg, #34d399, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.doctype h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6ee7b7;
+    letter-spacing: 0.04em;
+    margin-top: 0.35rem;
+    opacity: 0.9;
+}
+
+.doctype hr {
+    border: none;
+    height: 1px;
+    margin-top: 1rem;
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.45), transparent);
+}
+
+/* ==========================================
+   3. GLASS LOGIN BOX (.wrapper)
+   ========================================== */
+.wrapper {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(6, 24, 19, 0.65);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 24px;
+    padding: 2.4rem 2.2rem;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.8),
+        0 0 35px rgba(16, 185, 129, 0.12);
+    animation: cardFloatIn 0.5s ease-out;
+}
+
+@keyframes cardFloatIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wrapper h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.6rem;
+    text-transform: capitalize;
+    color: #ecfdf5;
+}
+
+/* ==========================================
+   4. INPUTS & FORM CONTROLS
+   ========================================== */
+.input-box {
+    margin-bottom: 1.1rem;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 0.9rem 1.15rem;
+    background: rgba(2, 12, 9, 0.7);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.input-box input::placeholder {
+    color: #6ee7b7;
+    opacity: 0.5;
+}
+
+.input-box input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+    background: rgba(2, 12, 9, 0.9);
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #a7f3d0;
+    margin-bottom: 1.2rem;
+}
+
+.remember-forgot label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+}
+
+.remember-forgot input[type="checkbox"] {
+    accent-color: #10b981;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.remember-forgot a {
+    color: #34d399;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.remember-forgot a:hover {
+    color: #22d3ee;
+    text-decoration: underline;
+}
+
+/* Error Message */
+#errorMessage {
+    display: none;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Submit Button */
+.btn {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #020c09;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(6, 182, 212, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Register Link */
+.register-link {
+    text-align: center;
+    margin-top: 1.4rem;
+    font-size: 0.88rem;
+    color: #a7f3d0;
+}
+
+.register-link a {
+    color: #34d399;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    color: #22d3ee;
+    text-decoration: underline;
+}
+
+/* ==========================================
+   5. 3-RING ORBIT LOADER (.loader)
+   ========================================== */
+.loader {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    margin-top: 2rem;
+    perspective: 800px;
+}
+
+.loader .inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.loader .inner.one {
+    left: 0;
+    top: 0;
+    animation: rotate-one 1.2s linear infinite;
+    border-bottom: 3px solid #34d399;
+}
+
+.loader .inner.two {
+    right: 0;
+    top: 0;
+    animation: rotate-two 1.2s linear infinite;
+    border-right: 3px solid #22d3ee;
+}
+
+.loader .inner.three {
+    right: 0;
+    bottom: 0;
+    animation: rotate-three 1.2s linear infinite;
+    border-top: 3px solid #6ee7b7;
+}
+
+@keyframes rotate-one {
+    0% { transform: rotateX(35deg) rotateY(-45deg) rotateZ(0deg); }
+    100% { transform: rotateX(35deg) rotateY(-45deg) rotateZ(360deg); }
+}
+
+@keyframes rotate-two {
+    0% { transform: rotateX(50deg) rotateY(10deg) rotateZ(0deg); }
+    100% { transform: rotateX(50deg) rotateY(10deg) rotateZ(360deg); }
+}
+
+@keyframes rotate-three {
+    0% { transform: rotateX(35deg) rotateY(55deg) rotateZ(0deg); }
+    100% { transform: rotateX(35deg) rotateY(55deg) rotateZ(360deg); }
+}
+
+/* ==========================================
+   6. FULL-SCREEN 3D CUBE STAGE & PROGRESS HUD
+   ========================================== */
+.cube-loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.14) 0%, #020806 85%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+}
+
+.cube-loader-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+.loader-stage {
+    position: relative;
+    width: 240px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cube-floor-glow {
+    position: absolute;
+    bottom: 8px;
+    width: 150px;
+    height: 36px;
+    background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.45), transparent 70%);
+    filter: blur(10px);
+    animation: shadowBreathe 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes shadowBreathe {
+    0% { transform: scale(0.85); opacity: 0.45; }
+    100% { transform: scale(1.2); opacity: 0.9; }
+}
+
+.loader-hud {
+    margin-top: 1.5rem;
+    text-align: center;
+    width: 240px;
+}
+
+.loader-caption {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a7f3d0;
+    margin-bottom: 0.75rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+.progress-fill.animate-3s {
+    animation: fillThreeSeconds 3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes fillThreeSeconds {
+    0% { width: 0%; }
+    40% { width: 55%; }
+    80% { width: 88%; }
+    100% { width: 100%; }
+}
+
+/* Isometric 27-Cube Geometry */
+.cube-scene {
+    position: relative;
+    width: 0;
+    height: 0;
+    margin-top: 35px;
+}
+
+.cube {
+    position: absolute;
+    width: 86px;
+    height: 100px;
+    transform-style: preserve-3d;
+}
+
+.face {
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    transform-origin: 0 0;
+    border: 1px solid rgba(2, 12, 9, 0.55);
+}
+
+.face.top {
+    background: linear-gradient(135deg, #6ee7b7, #38bdf8);
+    transform: rotate(-30deg) skewX(30deg) translate(25px, -14px) scaleY(0.864);
+}
+
+.face.left {
+    background: #047857;
+    transform: rotate(90deg) skewX(-30deg) scaleY(0.864) translate(25px, -14px);
+}
+
+.face.right {
+    background: #0284c7;
+    transform: rotate(-30deg) skewX(-30deg) translate(25px, 36px) scaleY(0.864);
+}
+
+.h1 { z-index: 1; }
+.h2 { z-index: 2; }
+.h3 { z-index: 3; }
+
+.w1.l1 { left: 0px; top: 0px; }
+.w1.l2 { left: -43px; top: 25px; }
+.w1.l3 { left: -86px; top: 50px; }
+
+.w2.l1 { left: 43px; top: 25px; }
+.w2.l2 { left: 0px; top: 50px; }
+.w2.l3 { left: -43px; top: 75px; }
+
+.w3.l1 { left: 86px; top: 50px; }
+.w3.l2 { left: 43px; top: 75px; }
+.w3.l3 { left: 0px; top: 100px; }
+
+.h1Container { transform: translate(-25px, -30px); }
+.h2Container { transform: translate(-25px, -80px); }
+.h3Container { transform: translate(-25px, -130px); }
+
+/* ==========================================
+   6. FULL-SCREEN 3D CUBE STAGE & PROGRESS HUD
+   ========================================== */
+.cube-loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.14) 0%, #020806 85%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+}
+
+.cube-loader-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+.loader-stage {
+    position: relative;
+    width: 260px;
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cube-floor-glow {
+    position: absolute;
+    bottom: 8px;
+    width: 160px;
+    height: 36px;
+    background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.5), transparent 70%);
+    filter: blur(10px);
+    animation: shadowBreathe 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes shadowBreathe {
+    0% { transform: scale(0.8); opacity: 0.4; }
+    100% { transform: scale(1.25); opacity: 0.95; }
+}
+
+.loader-hud {
+    margin-top: 1.5rem;
+    text-align: center;
+    width: 240px;
+}
+
+.loader-caption {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a7f3d0;
+    margin-bottom: 0.75rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+.progress-fill.animate-3s {
+    animation: fillThreeSeconds 3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes fillThreeSeconds {
+    0% { width: 0%; }
+    40% { width: 55%; }
+    80% { width: 88%; }
+    100% { width: 100%; }
+}
+
+/* Isometric 27-Cube Geometry + Multi-Axis Motion */
+.cube-scene {
+    position: relative;
+    width: 0;
+    height: 0;
+    margin-top: 35px;
+    animation: sceneHover 2.8s infinite alternate ease-in-out;
+}
+
+@keyframes sceneHover {
+    0% { transform: translateY(-6px); }
+    100% { transform: translateY(8px); }
+}
+
+.cube {
+    position: absolute;
+    width: 86px;
+    height: 100px;
+    transform-style: preserve-3d;
+    --wx: 0px;
+    --wy: 0px;
+    --lx: 0px;
+    --ly: 0px;
+    --hy: 0px;
+    animation: cubeBreathe 1.4s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+@keyframes cubeBreathe {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    100% {
+        transform: translate(calc(var(--wx) + var(--lx)), calc(var(--wy) + var(--ly) + var(--hy))) scale(0.95);
+    }
+}
+
+.face {
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    transform-origin: 0 0;
+    border: 1px solid rgba(2, 12, 9, 0.55);
+}
+
+.face.top {
+    background: linear-gradient(135deg, #6ee7b7, #38bdf8);
+    transform: rotate(-30deg) skewX(30deg) translate(25px, -14px) scaleY(0.864);
+}
+
+.face.left {
+    background: #047857;
+    transform: rotate(90deg) skewX(-30deg) scaleY(0.864) translate(25px, -14px);
+}
+
+.face.right {
+    background: #0284c7;
+    transform: rotate(-30deg) skewX(-30deg) translate(25px, 36px) scaleY(0.864);
+}
+
+/* Layer Heights + Vertical Expansion */
+.h1 { z-index: 1; --hy: 20px; animation-delay: 0.2s; }
+.h2 { z-index: 2; --hy: 0px;  animation-delay: 0.1s; }
+.h3 { z-index: 3; --hy: -20px; animation-delay: 0s; }
+
+/* Horizontal & Depth Expansion Vectors */
+.w1 { --wx: -18px; --wy: -10px; }
+.w2 { --wx: 0px;   --wy: 0px; }
+.w3 { --wx: 18px;  --wy: 10px; }
+
+.l1 { --lx: 18px;  --ly: -10px; }
+.l2 { --lx: 0px;   --ly: 0px; }
+.l3 { --lx: -18px; --ly: 10px; }
+
+/* Base Grid Positions */
+.w1.l1 { left: 0px; top: 0px; }
+.w1.l2 { left: -43px; top: 25px; }
+.w1.l3 { left: -86px; top: 50px; }
+
+.w2.l1 { left: 43px; top: 25px; }
+.w2.l2 { left: 0px; top: 50px; }
+.w2.l3 { left: -43px; top: 75px; }
+
+.w3.l1 { left: 86px; top: 50px; }
+.w3.l2 { left: 43px; top: 75px; }
+.w3.l3 { left: 0px; top: 100px; }
+
+.h1Container { transform: translate(-25px, -30px); }
+.h2Container { transform: translate(-25px, -80px); }
+.h3Container { transform: translate(-25px, -130px); }
+
+/* ==========================================
+   7. SUBTLE AI CREDIT FOOTER
+   ========================================== */
+.ai-credit {
+    margin-top: 1.6rem;
+    padding: 0.4rem 0.95rem;
+    background: rgba(6, 24, 19, 0.5);
+    border: 1px solid rgba(52, 211, 153, 0.16);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #6ee7b7;
+    letter-spacing: 0.03em;
+    opacity: 0.75;
+    transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.ai-credit:hover {
+    opacity: 1;
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+/* ==========================================
+   FULL-SCREEN 3D ATOM LOADING OVERLAY
+   ========================================== */
+.cube-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 15, 13, 0.96);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.cube-loader-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.atom-loader {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+}
+
+/* Glowing Center Nucleus */
+.atom-nucleus {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #6ee7b7, #10b981 60%, #047857);
+  box-shadow:
+    0 0 18px #10b981,
+    0 0 38px rgba(6, 182, 212, 0.65);
+  animation: nucleusPulse 1.5s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+/* 3 Intersecting Elliptical Electron Orbits */
+.atom-orbit {
+  position: absolute;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  border: 2px solid rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.15);
+  transform-style: preserve-3d;
+}
+
+.atom-orbit.orbit-1 {
+  animation: atomSpin1 1.4s linear infinite;
+}
+
+.atom-orbit.orbit-2 {
+  border-color: rgba(6, 182, 212, 0.45);
+  animation: atomSpin2 1.4s linear infinite;
+  animation-delay: -0.46s;
+}
+
+.atom-orbit.orbit-3 {
+  border-color: rgba(52, 211, 153, 0.45);
+  animation: atomSpin3 1.4s linear infinite;
+  animation-delay: -0.93s;
+}
+
+/* Orbiting Electron Dot on Each Ring */
+.atom-orbit .electron {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 10px #34d399,
+    0 0 20px #06b6d4;
+}
+
+/* HUD & 3-Second Progress Bar */
+.loader-hud {
+  margin-top: 1.75rem;
+  text-align: center;
+  width: 260px;
+}
+
+.loader-hud .loader-caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #f8fafc;
+  margin-bottom: 0.75rem;
+}
+
+.loader-hud .progress-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader-hud .progress-track .progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+}
+
+.loader-hud .progress-track .progress-fill.animate-3s {
+  animation: fillProgress 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Atom & Progress Keyframes */
+@keyframes atomSpin1 {
+  0% { transform: rotateZ(0deg) rotateX(68deg) rotateZ(0deg); }
+  100% { transform: rotateZ(0deg) rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes atomSpin2 {
+  0% { transform: rotateZ(60deg) rotateX(68deg) rotateZ(0deg); }
+  100% { transform: rotateZ(60deg) rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes atomSpin3 {
+  0% { transform: rotateZ(120deg) rotateX(68deg) rotateZ(0deg); }
+  100% { transform: rotateZ(120deg) rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes nucleusPulse {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.15); }
+}
+
+@keyframes fillProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vilmosweb.hu | Bejelentkezés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+  <!-- FULL-SCREEN 3D ATOM LOADING OVERLAY (Hidden by default via 'fade-out', only shows on login) -->
+  <div id="cube-loader-screen" class="cube-loader-overlay fade-out">
+    <div class="atom-loader">
+      <div class="atom-nucleus"></div>
+      <div class="atom-orbit orbit-1"><span class="electron"></span></div>
+      <div class="atom-orbit orbit-2"><span class="electron"></span></div>
+      <div class="atom-orbit orbit-3"><span class="electron"></span></div>
+    </div>
+
+    <div class="loader-hud">
+      <p id="cube-loader-text" class="loader-caption">Hitelesítés sikeres! Belépés...</p>
+      <div class="progress-track">
+        <div id="cube-progress-bar" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="doctype">
+    <h1>vilmosweb<span>.hu</span></h1>
+    <h3>bejelentkezés a weboldalra</h3>
+    <hr>
+  </div>
+
+  <!-- LOGIN FORM CARD -->
+  <div class="wrapper">
+    <form onsubmit="handleLogin(event)">
+      <h1>bejelentkezés</h1>
+      <div class="input-box">
+        <input type="text" id="username" placeholder="felhasználónév" required>
+      </div>
+      <div class="input-box">
+        <input type="password" id="password" placeholder="jelszó" required>
+      </div>
+      <div class="remember-forgot">
+        <label><input type="checkbox" id="rememberMe"> emlékezz rám</label>
+        <a href="#">elfelejtette jelszavát?</a>
+      </div>
+      <p id="errorMessage">Hibás felhasználónév vagy jelszó!</p>
+      <button type="submit" class="btn">bejelentkezés</button>
+
+      <!-- GUEST LOGIN BUTTON -->
+      <div class="register-link">
+        <p style="margin-bottom: 10px;">nincs fiókod?</p>
+        <button type="button" onclick="guestLogin()" class="btn" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: none; color: #f8fafc;">
+          vendég belépés
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- BOTTOM 3-RING ORBIT LOADER -->
+  <div class="loader">
+    <div class="inner one"></div>
+    <div class="inner two"></div>
+    <div class="inner three"></div>
+  </div>
+
+  <!-- SUBTLE AI CREDIT FOOTER -->
+  <footer class="ai-credit">
+    <span>Made with the help of AI &bull; vilmosweb.hu</span>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function runCubeLoader(message, callback) {
+      const loaderScreen = document.getElementById('cube-loader-screen');
+      const loaderText = document.getElementById('cube-loader-text');
+      const progressBar = document.getElementById('cube-progress-bar');
+
+      loaderText.textContent = message;
+      loaderScreen.classList.remove('fade-out');
+
+      // Restart the 3-second progress bar animation cleanly
+      progressBar.classList.remove('animate-3s');
+      void progressBar.offsetWidth;
+      progressBar.classList.add('animate-3s');
+
+      setTimeout(() => {
+        if (callback) {
+          callback();
+        } else {
+          loaderScreen.classList.add('fade-out');
+        }
+      }, 3000);
+    }
+
+    // 1. Only restore saved username on page load (no loader screen!)
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('vilmosweb_saved_user');
+      if (savedUser) {
+        document.getElementById('username').value = savedUser;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+
+    // 2. Show 3-second atom loader ONLY when logging in
+    function handleLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const rememberMe = document.getElementById('rememberMe').checked;
+      const errorMsg = document.getElementById('errorMessage');
+
+      if ((user === "admin" && pass === "owner") || (user === "guest" && pass === "123")) {
+        errorMsg.style.display = "none";
+        if (rememberMe) {
+          localStorage.setItem('vilmosweb_saved_user', user);
+        } else {
+          localStorage.removeItem('vilmosweb_saved_user');
+        }
+
+        runCubeLoader("Hitelesítés sikeres! Belépés...", () => {
+          window.location.href = "dashboard.html";
+        });
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+
+    // 3. Show 3-second atom loader ONLY when clicking Vendég Belépés
+    function guestLogin() {
+      const errorMsg = document.getElementById('errorMessage');
+      if (errorMsg) errorMsg.style.display = "none";
+
+      runCubeLoader("Belépés vendégként...", () => {
+        window.location.href = "dashboard.html";
+      });
+    }
+  </script>
+</body>
+</html>
