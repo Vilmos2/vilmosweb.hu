@@ -178,6 +178,20 @@ function remMasolas() {
 // DASHBOARD INITIALIZATION
 // =========================================================
 window.addEventListener('DOMContentLoaded', () => {
+    // 0. Show logged-in user badge in navbar
+  const userBadge = document.getElementById('logged-user-badge');
+  if (userBadge) {
+    const currentUser = sessionStorage.getItem('vilmosweb_current_user') || 'Vendég';
+    if (currentUser.toLowerCase() === 'admin') {
+      userBadge.textContent = '👑 Admin';
+      userBadge.style.color = '#facc15';
+      userBadge.style.borderColor = 'rgba(250, 204, 21, 0.4)';
+      userBadge.style.background = 'rgba(250, 204, 21, 0.14)';
+    } else {
+      userBadge.textContent = `👤 ${currentUser}`;
+    }
+  }
+
   // 1. Notes Auto-Save Init
   const notesArea = document.getElementById('workspace-notes');
   const saveStatus = document.getElementById('save-status');
