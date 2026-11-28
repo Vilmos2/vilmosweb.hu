@@ -84,7 +84,6 @@
       loaderText.textContent = message;
       loaderScreen.classList.remove('fade-out');
 
-      // Restart the 3-second progress bar animation cleanly
       progressBar.classList.remove('animate-3s');
       void progressBar.offsetWidth;
       progressBar.classList.add('animate-3s');
@@ -98,7 +97,16 @@
       }, 3000);
     }
 
-        // 2. Show 3-second atom loader ONLY when logging in
+    // 1. Only restore saved username on page load (no loader screen!)
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('vilmosweb_saved_user');
+      if (savedUser) {
+        document.getElementById('username').value = savedUser;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+
+    // 2. Show 3-second atom loader ONLY when logging in
     function handleLogin(event) {
       event.preventDefault();
       const user = document.getElementById('username').value.trim();
@@ -129,53 +137,6 @@
       const errorMsg = document.getElementById('errorMessage');
       if (errorMsg) errorMsg.style.display = "none";
       sessionStorage.setItem('vilmosweb_current_user', 'Vendég');
-
-      runCubeLoader("Belépés vendégként...", () => {
-        window.location.href = "dashboard.html";
-      });
-    }
-  </script>
-</body>
-</html>
-
-
-    // 1. Only restore saved username on page load (no loader screen!)
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedUser = localStorage.getItem('vilmosweb_saved_user');
-      if (savedUser) {
-        document.getElementById('username').value = savedUser;
-        document.getElementById('rememberMe').checked = true;
-      }
-    });
-
-    // 2. Show 3-second atom loader ONLY when logging in
-    function handleLogin(event) {
-      event.preventDefault();
-      const user = document.getElementById('username').value.trim();
-      const pass = document.getElementById('password').value;
-      const rememberMe = document.getElementById('rememberMe').checked;
-      const errorMsg = document.getElementById('errorMessage');
-
-      if ((user === "admin" && pass === "owner") || (user === "guest" && pass === "123")) {
-        errorMsg.style.display = "none";
-        if (rememberMe) {
-          localStorage.setItem('vilmosweb_saved_user', user);
-        } else {
-          localStorage.removeItem('vilmosweb_saved_user');
-        }
-
-        runCubeLoader("Hitelesítés sikeres! Belépés...", () => {
-          window.location.href = "dashboard.html";
-        });
-      } else {
-        errorMsg.style.display = "block";
-      }
-    }
-
-    // 3. Show 3-second atom loader ONLY when clicking Vendég Belépés
-    function guestLogin() {
-      const errorMsg = document.getElementById('errorMessage');
-      if (errorMsg) errorMsg.style.display = "none";
 
       runCubeLoader("Belépés vendégként...", () => {
         window.location.href = "dashboard.html";
