@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Network Control Panel | vilmosweb.hu</title>
+  <link rel="stylesheet" href="scene.css">
+  <script>
+    if ((sessionStorage.getItem('vilmosweb_current_user') || '').toLowerCase() !== 'admin') {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</head>
+<body>
+  <main class="dashboard-box">
+    <nav class="glass-nav">
+      <div class="nav-brand">vilmosweb<span>.hu</span> &bull; ADMIN PANEL</div>
+      <ul class="nav-list" style="align-items: center;">
+        <li><a href="dashboard.html" class="nav-link aktiv-link">← Vissza a Dashboardra</a></li>
+        <li><a href="index.html" onclick="sessionStorage.removeItem('vilmosweb_current_user')" class="nav-link logout-nav-btn">Kijelentkezés ↗</a></li>
+      </ul>
+    </nav>
+
+    <section class="glass-card" style="margin-top: 24px; padding: 28px;">
+      <h2>Admin Network Control Panel</h2>
+      <p style="opacity: 0.85; margin-top: 8px;">Üdvözöllek az adminisztrátori hálózati vezérlőpulton!</p>
+    </section>
+  </main>
+</body>
+</html>
