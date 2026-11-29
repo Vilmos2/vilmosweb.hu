@@ -584,81 +584,99 @@ input[type="email"] {
 }
 
 /* =========================================================
-   SINGLE-LINE GLASSMORPHISM MARBLE NAVBAR WITH THICK COLUMNS
+   SINGLE-LINE 3D GREEK MARBLE TEMPLE NAVBAR
    ========================================================= */
 .glass-nav {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
+  gap: 12px !important;
   position: relative !important;
-  padding: 12px 58px !important;
-  border-radius: 10px !important;
-  /* Translucent Frosted Marble Glassmorphism */
+  padding: 14px 66px !important;
+  border-radius: 8px !important;
   background: linear-gradient(
     135deg,
-    rgba(255, 252, 245, 0.22) 0%,
+    rgba(255, 252, 245, 0.24) 0%,
     rgba(235, 225, 205, 0.14) 50%,
     rgba(255, 250, 240, 0.20) 100%
   ) !important;
   backdrop-filter: blur(18px) saturate(135%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
-  border: 1px solid rgba(255, 243, 214, 0.32) !important;
-  border-top: 2px solid rgba(212, 175, 55, 0.75) !important;
-  border-bottom: 2px solid rgba(212, 175, 55, 0.75) !important;
+  border: 1px solid rgba(255, 243, 214, 0.35) !important;
+  border-top: 2px solid rgba(212, 175, 55, 0.8) !important;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.8) !important;
   box-shadow:
-    0 10px 32px rgba(0, 0, 0, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
 }
 
-/* Fatter Left & Right Carved Marble Fluted Columns (Oszlopok) */
+/* 3D Cylindrical Marble Columns with Stepped Wider Top & Bottom Feet */
 .glass-nav::before,
 .glass-nav::after {
   content: "" !important;
   position: absolute !important;
-  top: -7px !important;
-  bottom: -7px !important;
-  width: 36px !important;
-  /* Gold Top/Bottom Temple Capitals + Wide Vertical Fluted Marble Grooves */
+  top: -10px !important;
+  bottom: -10px !important;
+  width: 34px !important;
+  /* Layer 1: Cylindrical 3D Light-to-Shadow Curve
+     Layer 2: Stepped Gold/Marble Capital (Top) & Plinth Foot (Bottom)
+     Layer 3: Deep Carved Fluted Grooves */
   background:
-    linear-gradient(to bottom,
-      #d4af37 0%, #fffbeb 7%, #b8860b 14%,
+    linear-gradient(
+      90deg,
+      rgba(60, 48, 30, 0.55) 0%,
+      rgba(255, 255, 255, 0.45) 28%,
+      rgba(255, 255, 255, 0.1) 55%,
+      rgba(45, 35, 20, 0.65) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #8b6508 0%, #fde047 4%, #b8860b 8%, #fffbeb 11%, #9a7209 14%,
       transparent 14%, transparent 86%,
-      #b8860b 86%, #fffbeb 93%, #d4af37 100%
+      #9a7209 86%, #fffbeb 89%, #b8860b 92%, #fde047 96%, #6e4f05 100%
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(235, 228, 214, 0.92) 0px,
-      rgba(255, 255, 255, 0.96) 4px,
-      rgba(186, 175, 155, 0.9) 8px
+      #cfc5b2 0px,
+      #ffffff 3px,
+      #a89c86 6px,
+      #8c806a 8px
     ) !important;
-  border: 1.5px solid #b8860b !important;
-  border-radius: 4px !important;
+  border-left: 1px solid #8b6508 !important;
+  border-right: 1px solid #6e4f05 !important;
+  border-radius: 3px !important;
+  /* Stepped Wider "Fatter Feet" Top & Bottom Plinths + Deep 3D Drop Shadow */
   box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.45),
-    inset 0 0 6px rgba(255, 255, 255, 0.6) !important;
+    0 -5px 0 5px #d4af37,
+    0 -6px 0 6px #6e4f05,
+    0 5px 0 5px #c59b27,
+    0 6px 0 6px #523a03,
+    0 10px 20px rgba(0, 0, 0, 0.65),
+    inset 0 0 8px rgba(0, 0, 0, 0.35) !important;
   filter: none !important;
   opacity: 1 !important;
 }
 
 .glass-nav::before {
-  left: 10px !important;
+  left: 16px !important;
 }
 
 .glass-nav::after {
-  right: 10px !important;
+  right: 16px !important;
 }
 
-/* Single-Line Carved Brand Title */
+/* Compact Single-Line Brand Title */
 .nav-brand {
   font-family: Georgia, "Times New Roman", serif !important;
-  font-size: 1.15rem !important;
-  letter-spacing: 2px !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 1.5px !important;
   text-transform: uppercase !important;
   font-weight: 800 !important;
   color: #fffdf7 !important;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55) !important;
   white-space: nowrap !important;
+  flex-shrink: 0 !important;
 }
 
 .nav-brand span {
@@ -673,19 +691,19 @@ input[type="email"] {
   flex-direction: row !important;
   align-items: center !important;
   flex-wrap: nowrap !important;
-  gap: 6px !important;
+  gap: 4px !important;
 }
 
 .nav-link {
   font-family: Georgia, "Times New Roman", serif !important;
-  letter-spacing: 1.2px !important;
+  letter-spacing: 1px !important;
   text-transform: uppercase !important;
-  font-size: 0.78rem !important;
+  font-size: 0.73rem !important;
   font-weight: 700 !important;
   color: #f8f3e6 !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
-  padding: 7px 11px !important;
-  border-radius: 6px !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
+  padding: 6px 9px !important;
+  border-radius: 5px !important;
   border: 1px solid transparent !important;
   white-space: nowrap !important;
   transition: all 0.25s ease !important;
@@ -708,15 +726,15 @@ input[type="email"] {
 /* Frosted Gold User Badge */
 #logged-user-badge {
   font-family: Georgia, "Times New Roman", serif !important;
-  letter-spacing: 1px !important;
+  letter-spacing: 0.8px !important;
   text-transform: uppercase !important;
-  font-size: 0.74rem !important;
+  font-size: 0.71rem !important;
   font-weight: 700 !important;
   color: #fde047 !important;
   background: rgba(212, 175, 55, 0.18) !important;
   border: 1px solid rgba(253, 224, 71, 0.5) !important;
-  border-radius: 6px !important;
-  padding: 6px 11px !important;
+  border-radius: 5px !important;
+  padding: 5px 9px !important;
   white-space: nowrap !important;
 }
 
