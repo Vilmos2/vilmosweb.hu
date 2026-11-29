@@ -769,28 +769,27 @@ input[type="email"] {
 }
 
 /* =========================================================
-   WHITE & IVORY VEINED MARBLE HERO & STAT CARDS
+   FROSTED VEINED MARBLE GLASSMORPHISM (HERO & STAT CARDS)
    ========================================================= */
 .olympus-hero {
   position: relative;
   padding: 40px 32px !important;
-  border-radius: 10px !important;
-  border-top: 4px solid #b8860b !important;
-  border-bottom: 4px solid #b8860b !important;
-  border-left: 1px solid rgba(184, 134, 11, 0.45) !important;
-  border-right: 1px solid rgba(184, 134, 11, 0.45) !important;
-  /* Veined White & Cream Greek Marble Texture */
+  border-radius: 12px !important;
+  border-top: 3px solid rgba(212, 175, 55, 0.85) !important;
+  border-bottom: 3px solid rgba(212, 175, 55, 0.85) !important;
+  border-left: 1px solid rgba(255, 248, 225, 0.35) !important;
+  border-right: 1px solid rgba(255, 248, 225, 0.35) !important;
+  /* Translucent Frosted Glass + Subtle White/Gold Marble Veins */
   background:
-    linear-gradient(115deg, transparent 20%, rgba(160, 148, 128, 0.16) 24%, transparent 28%),
-    linear-gradient(65deg, transparent 58%, rgba(145, 132, 110, 0.14) 61%, transparent 64%),
-    linear-gradient(140deg, transparent 74%, rgba(180, 168, 145, 0.18) 76%, transparent 79%),
-    linear-gradient(135deg, rgba(252, 249, 242, 0.94) 0%, rgba(242, 235, 222, 0.92) 50%, rgba(232, 223, 206, 0.95) 100%) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+    linear-gradient(115deg, transparent 18%, rgba(255, 250, 235, 0.16) 22%, transparent 26%),
+    linear-gradient(62deg, transparent 54%, rgba(253, 224, 71, 0.12) 57%, transparent 60%),
+    linear-gradient(138deg, transparent 72%, rgba(255, 255, 255, 0.18) 75%, transparent 78%),
+    linear-gradient(135deg, rgba(255, 252, 245, 0.22) 0%, rgba(235, 225, 205, 0.13) 50%, rgba(255, 250, 240, 0.20) 100%) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.5),
-    inset 0 2px 5px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 8px rgba(156, 136, 98, 0.35) !important;
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
 }
 
 .olympus-badge {
@@ -799,28 +798,28 @@ input[type="email"] {
   text-transform: uppercase !important;
   font-size: 0.78rem !important;
   font-weight: 700 !important;
-  color: #6e4f05 !important;
-  background: rgba(184, 134, 11, 0.16) !important;
-  border: 1px solid #b8860b !important;
+  color: #fde047 !important;
+  background: rgba(212, 175, 55, 0.2) !important;
+  border: 1px solid rgba(253, 224, 71, 0.55) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Carved Dark Stone Title on Marble */
 .olympus-title {
   font-family: Georgia, "Times New Roman", serif !important;
   letter-spacing: 1px !important;
-  color: #241d13 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  color: #fffdf7 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65) !important;
 }
 
 .olympus-gold {
-  background: linear-gradient(135deg, #b8860b, #7a5604) !important;
+  background: linear-gradient(135deg, #fef08a, #d4af37) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
 .olympus-hero .hero-desc {
-  color: #3d3222 !important;
-  font-weight: 500 !important;
+  color: #f8f3e6 !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65) !important;
 }
 
 .olympus-btn-gold {
@@ -829,10 +828,10 @@ input[type="email"] {
   text-transform: uppercase !important;
   font-size: 0.84rem !important;
   font-weight: 700 !important;
-  color: #fffdf7 !important;
-  background: linear-gradient(135deg, #b8860b, #8b6508) !important;
-  border: 1px solid #6e4f05 !important;
-  box-shadow: 0 4px 14px rgba(139, 101, 8, 0.35) !important;
+  color: #1f1709 !important;
+  background: linear-gradient(135deg, #fde047, #ca8a04) !important;
+  border: 1px solid #fef08a !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45) !important;
 }
 
 .olympus-btn-marble {
@@ -841,38 +840,41 @@ input[type="email"] {
   text-transform: uppercase !important;
   font-size: 0.84rem !important;
   font-weight: 700 !important;
-  color: #2c2418 !important;
-  background: rgba(255, 255, 255, 0.75) !important;
-  border: 1.5px solid #b8860b !important;
+  color: #fffdf7 !important;
+  background: rgba(255, 250, 240, 0.16) !important;
+  border: 1px solid rgba(253, 224, 71, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
 }
 
 .olympus-btn-marble:hover {
-  background: rgba(184, 134, 11, 0.15) !important;
-  color: #6e4f05 !important;
+  background: rgba(212, 175, 55, 0.25) !important;
+  color: #fde047 !important;
 }
 
-/* Carved Marble Bottom Stat Cards */
+/* Frosted Marble Glass Stat Cards */
 .olympus-stat {
-  border-top: 3px solid #b8860b !important;
-  border-bottom: 3px solid #b8860b !important;
-  border-left: 1px solid rgba(184, 134, 11, 0.4) !important;
-  border-right: 1px solid rgba(184, 134, 11, 0.4) !important;
+  border-top: 2px solid rgba(212, 175, 55, 0.8) !important;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.8) !important;
+  border-left: 1px solid rgba(255, 248, 225, 0.3) !important;
+  border-right: 1px solid rgba(255, 248, 225, 0.3) !important;
   background:
-    linear-gradient(125deg, transparent 35%, rgba(160, 148, 128, 0.15) 39%, transparent 43%),
-    linear-gradient(145deg, rgba(252, 249, 242, 0.93), rgba(235, 226, 210, 0.94)) !important;
+    linear-gradient(125deg, transparent 32%, rgba(255, 250, 235, 0.14) 36%, transparent 40%),
+    linear-gradient(145deg, rgba(255, 252, 245, 0.20), rgba(235, 225, 205, 0.12)) !important;
+  backdrop-filter: blur(16px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(130%) !important;
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.4),
-    inset 0 1px 4px rgba(255, 255, 255, 0.9) !important;
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
 
 .olympus-stat h2 {
   font-family: Georgia, "Times New Roman", serif !important;
-  color: #8b6508 !important;
+  color: #fde047 !important;
   letter-spacing: 1px !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55) !important;
 }
 
 .olympus-stat p {
-  color: #3d3222 !important;
-  font-weight: 600 !important;
+  color: #f8f3e6 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
 }
