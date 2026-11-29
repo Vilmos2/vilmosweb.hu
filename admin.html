@@ -10,6 +10,116 @@
       window.location.href = 'dashboard.html';
     }
   </script>
+  <style>
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+    }
+    .panel-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 10px;
+    }
+    .panel-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 1px;
+      color: #fde047;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .ping-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .status-ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); }
+    .status-warn { background: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); }
+    .status-err { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); }
+    .info-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    .dns-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dns-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .dns-select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(20, 18, 15, 0.9);
+      color: #fde047;
+      font-weight: 700;
+    }
+    .dns-output {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      max-height: 140px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+    }
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .cmd-btn {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(212, 175, 55, 0.12);
+      color: #fef08a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .cmd-btn:hover {
+      background: rgba(212, 175, 55, 0.28);
+      transform: translateY(-1px);
+    }
+  </style>
 </head>
 <body>
   <main class="dashboard-box">
@@ -21,10 +131,166 @@
       </ul>
     </nav>
 
-    <section class="glass-card" style="margin-top: 24px; padding: 28px;">
-      <h2>Admin Network Control Panel</h2>
-      <p style="opacity: 0.85; margin-top: 8px;">Üdvözöllek az adminisztrátori hálózati vezérlőpulton!</p>
-    </section>
+    <div class="admin-grid">
+      <!-- PANEL 1: LIVE PING & LATENCY -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>📡 Live Ping &amp; Uptime</h3>
+          <button onclick="runPingTests()" class="cmd-btn" style="padding: 5px 12px; font-size: 0.78rem;">Frissítés</button>
+        </div>
+        <div id="ping-list" style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="ping-row"><span>vilmosweb.hu (GitHub Pages)</span><span id="ping-site" class="status-pill status-warn">Mérés...</span></div>
+          <div class="ping-row"><span>GitHub Szerverek</span><span id="ping-gh" class="status-pill status-warn">Mérés...</span></div>
+          <div class="ping-row"><span>Cloudflare DNS (1.1.1.1)</span><span id="ping-cf" class="status-pill status-warn">Mérés...</span></div>
+          <div class="ping-row"><span>Google Hálózat</span><span id="ping-gg" class="status-pill status-warn">Mérés...</span></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: CONNECTION & IP INSPECTOR -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>🌐 Kapcsolat &amp; IP Adatok</h3>
+          <button onclick="toggleIpPrivacy()" id="ip-toggle-btn" class="cmd-btn" style="padding: 5px 12px; font-size: 0.78rem;">IP Mutatása</button>
+        </div>
+        <div>
+          <div class="info-line"><span>Hálózati állapot:</span><strong id="net-online" style="color: #4ade80;">Online</strong></div>
+          <div class="info-line"><span>Publikus IP:</span><strong id="net-ip">•••.•••.•••.•••</strong></div>
+          <div class="info-line"><span>Szolgáltató (ISP):</span><strong id="net-isp">Lekérés...</strong></div>
+          <div class="info-line"><span>Régió / Város:</span><strong id="net-loc">Lekérés...</strong></div>
+          <div class="info-line"><span>Kapcsolat típusa / Sebesség:</span><strong id="net-speed">Mérés...</strong></div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: LIVE DNS LOOKUP -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>🔍 DNS Rekord Ellenőrző</h3>
+        </div>
+        <div class="dns-controls">
+          <input type="text" id="dns-domain" class="dns-input" value="vilmosweb.hu" placeholder="pl. vilmosweb.hu">
+          <select id="dns-type" class="dns-select">
+            <option value="A">A</option>
+            <option value="AAAA">AAAA</option>
+            <option value="CNAME">CNAME</option>
+            <option value="MX">MX</option>
+            <option value="TXT">TXT</option>
+          </select>
+          <button onclick="runDnsLookup()" class="cmd-btn" style="padding: 8px 14px;">Lekérdezés</button>
+        </div>
+        <div id="dns-result" class="dns-output">Kattints a Lekérdezés gombra a DNS rekordok ellenőrzéséhez...</div>
+      </section>
+
+      <!-- PANEL 4: QUICK ADMIN COMMANDS -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>⚡ Admin Gyorsparancsok</h3>
+        </div>
+        <p style="font-size: 0.85rem; opacity: 0.85; margin: 0;">Közvetlen hozzáférés a rendszer és tárhely felületekhez:</p>
+        <div class="cmd-grid">
+          <button onclick="openAdminLink('gh_repo')" class="cmd-btn">📁 GitHub Repo</button>
+          <button onclick="openAdminLink('gh_actions')" class="cmd-btn">🚀 Deploy Állapot</button>
+          <button onclick="openAdminLink('firebase')" class="cmd-btn">🔥 Firebase Console</button>
+          <button onclick="openAdminLink('gsc')" class="cmd-btn">📈 Google Search Console</button>
+        </div>
+      </section>
+    </div>
   </main>
+  <script>
+    let realIpAddress = 'Ismeretlen';
+    let ipVisible = false;
+
+    async function measurePing(targetUrl, badgeId) {
+      const badge = document.getElementById(badgeId);
+      if (!badge) return;
+      badge.textContent = 'Mérés...';
+      badge.className = 'status-pill status-warn';
+      const start = performance.now();
+      try {
+        await fetch(targetUrl + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' });
+        const ms = Math.round(performance.now() - start);
+        badge.textContent = ms + ' ms';
+        badge.className = ms < 250 ? 'status-pill status-ok' : 'status-pill status-warn';
+      } catch (e) {
+        badge.textContent = 'Offline / Hiba';
+        badge.className = 'status-pill status-err';
+      }
+    }
+
+    function runPingTests() {
+      const p = 'https:' + '//';
+      measurePing(p + 'vilmos2.github.io/vilmosweb.hu/', 'ping-site');
+      measurePing(p + 'github.com', 'ping-gh');
+      measurePing(p + '1.1.1.1', 'ping-cf');
+      measurePing(p + '://google.com', 'ping-gg');
+    }
+
+    async function loadConnectionInfo() {
+      const onlineEl = document.getElementById('net-online');
+      onlineEl.textContent = navigator.onLine ? 'Online (Aktív)' : 'Offline';
+      onlineEl.style.color = navigator.onLine ? '#4ade80' : '#f87171';
+
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const speedEl = document.getElementById('net-speed');
+      if (conn) {
+        speedEl.textContent = `${(conn.effectiveType || 'N/A').toUpperCase()} (~${conn.downlink || '?'} Mbps)`;
+      } else {
+        speedEl.textContent = navigator.platform || 'Asztali böngésző';
+      }
+
+      try {
+        const res = await fetch('https:' + '//ipapi.co/json/');
+        const data = await res.json();
+        realIpAddress = data.ip || 'Nem elérhető';
+        document.getElementById('net-isp').textContent = data.org || 'Ismeretlen';
+        document.getElementById('net-loc').textContent = `${data.city || ''}, ${data.country_name || ''}`;
+      } catch (e) {
+        document.getElementById('net-isp').textContent = 'Blokkolva / Nem elérhető';
+        document.getElementById('net-loc').textContent = 'Ismeretlen';
+      }
+    }
+
+    function toggleIpPrivacy() {
+      ipVisible = !ipVisible;
+      document.getElementById('net-ip').textContent = ipVisible ? realIpAddress : '•••.•••.•••.•••';
+      document.getElementById('ip-toggle-btn').textContent = ipVisible ? 'IP Elrejtése' : 'IP Mutatása';
+    }
+
+    async function runDnsLookup() {
+      const domain = document.getElementById('dns-domain').value.trim();
+      const type = document.getElementById('dns-type').value;
+      const out = document.getElementById('dns-result');
+      if (!domain) return;
+      out.textContent = `Lekérdezés: ${domain} (${type})...`;
+
+      try {
+        const url = 'https:' + '//dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=' + encodeURIComponent(type);
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.Answer && data.Answer.length > 0) {
+          out.textContent = data.Answer.map(a => `${a.name}  [TTL: ${a.TTL}s]  ->  ${a.data}`).join('\n');
+        } else {
+          out.textContent = `Nincs találat (${type} rekord nem található ehhez: ${domain}).`;
+        }
+      } catch (e) {
+        out.textContent = 'Hiba történt a DNS lekérdezés közben.';
+      }
+    }
+
+    function openAdminLink(target) {
+      const p = 'https:' + '//';
+      const links = {
+        gh_repo: p + '://github.com',
+        gh_actions: p + '://github.com/actions',
+        firebase: p + '://google.com',
+        gsc: p + '://google.com'
+      };
+      if (links[target]) window.open(links[target], '_blank');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      runPingTests();
+      loadConnectionInfo();
+    });
+  </script>
 </body>
 </html>
