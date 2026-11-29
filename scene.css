@@ -584,38 +584,74 @@ input[type="email"] {
 }
 
 /* =========================================================
-   GREEK MYTHOLOGY NAVBAR THEME (OLYMPUS / MARBLE & GOLD)
+   WHITE MARBLE TEMPLE NAVBAR WITH FLUTED COLUMNS & GREEK KEY
    ========================================================= */
 .glass-nav {
-  background: linear-gradient(135deg, rgba(18, 16, 14, 0.88), rgba(32, 26, 20, 0.82)) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
-  border: 1px solid rgba(212, 175, 55, 0.35) !important;
-  border-bottom: 2px solid #d4af37 !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 179, 0.15) !important;
-  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  position: relative !important;
+  padding: 14px 42px !important;
+  border-radius: 6px !important;
+  /* Veined White & Ivory Marble Surface */
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 239, 228, 0.92) 48%, rgba(232, 224, 208, 0.95) 100%) !important;
+  border-top: 3px solid #b8860b !important;
+  border-bottom: 4px solid #b8860b !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(168, 145, 102, 0.35) !important;
 }
 
-/* Subtle Temple Gold Pillar Accents on Left & Right Ends */
+/* Left & Right Carved Marble Fluted Columns (Oszlopok) */
 .glass-nav::before,
 .glass-nav::after {
-  content: "🏛️";
-  font-size: 1rem;
-  opacity: 0.75;
-  filter: sepia(1) saturate(3) hue-rotate(5deg);
+  content: "" !important;
+  position: absolute !important;
+  top: -6px !important;
+  bottom: -6px !important;
+  width: 24px !important;
+  /* Vertical Fluted Marble Grooves + Top/Bottom Capital & Base */
+  background:
+    linear-gradient(to bottom,
+      #d4af37 0%, #fff8dc 6%, #c59b27 12%,
+      transparent 12%, transparent 88%,
+      #c59b27 88%, #fff8dc 94%, #d4af37 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #e6dfd1 0px,
+      #ffffff 3px,
+      #bfb5a2 6px
+    ) !important;
+  border: 1px solid #a67c00 !important;
+  border-radius: 3px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  filter: none !important;
+  opacity: 1 !important;
 }
 
+.glass-nav::before {
+  left: 8px !important;
+}
+
+.glass-nav::after {
+  right: 8px !important;
+}
+
+/* Carved Stone Brand Title */
 .nav-brand {
   font-family: Georgia, "Times New Roman", serif !important;
   letter-spacing: 2.5px !important;
   text-transform: uppercase !important;
   font-weight: 800 !important;
-  color: #f8f1dc !important;
-  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+  color: #2c2418 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
 
 .nav-brand span {
-  background: linear-gradient(135deg, #fde047, #d4af37) !important;
+  background: linear-gradient(135deg, #b8860b, #8b6508) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
@@ -623,58 +659,59 @@ input[type="email"] {
 .nav-list {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
 }
 
+/* Dark Bronze / Ink Carved Menu Links */
 .nav-link {
   font-family: Georgia, "Times New Roman", serif !important;
-  letter-spacing: 1.5px !important;
+  letter-spacing: 1.4px !important;
   text-transform: uppercase !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  color: #e7dec8 !important;
-  padding: 8px 14px !important;
-  border-radius: 6px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #3b3020 !important;
+  padding: 7px 12px !important;
+  border-radius: 4px !important;
   border: 1px solid transparent !important;
   transition: all 0.25s ease !important;
 }
 
 .nav-link:hover {
-  color: #fde047 !important;
-  background: rgba(212, 175, 55, 0.12) !important;
-  border-color: rgba(212, 175, 55, 0.35) !important;
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+  color: #8b6508 !important;
+  background: rgba(184, 134, 11, 0.12) !important;
+  border-color: rgba(184, 134, 11, 0.4) !important;
 }
 
 .nav-link.aktiv-link {
-  color: #1a140b !important;
-  background: linear-gradient(135deg, #facc15, #ca8a04) !important;
-  border-color: #fef08a !important;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45) !important;
-  font-weight: 700 !important;
+  color: #fffdf7 !important;
+  background: linear-gradient(135deg, #b8860b, #8b6508) !important;
+  border-color: #6e4f05 !important;
+  box-shadow: 0 3px 10px rgba(139, 101, 8, 0.35) !important;
 }
 
-/* Greek Laurel / Gold Scroll Badge for Logged-in User */
+/* Gold Engraved User Badge */
 #logged-user-badge {
   font-family: Georgia, "Times New Roman", serif !important;
-  letter-spacing: 1.2px !important;
+  letter-spacing: 1px !important;
   text-transform: uppercase !important;
-  font-size: 0.78rem !important;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(146, 111, 20, 0.25)) !important;
-  border: 1px solid rgba(212, 175, 55, 0.55) !important;
-  border-radius: 6px !important;
-  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.15) !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  color: #5c4308 !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(184, 134, 11, 0.18)) !important;
+  border: 1px solid #b8860b !important;
+  border-radius: 4px !important;
 }
 
-/* Logout Button in Crimson / Bronze */
+/* Terracotta / Crimson Logout Link */
 .logout-nav-btn {
-  border: 1px solid rgba(248, 113, 113, 0.35) !important;
-  background: rgba(127, 29, 29, 0.25) !important;
-  color: #fca5a5 !important;
+  color: #8b1e1e !important;
+  background: rgba(185, 28, 28, 0.1) !important;
+  border: 1px solid rgba(185, 28, 28, 0.35) !important;
 }
 
 .logout-nav-btn:hover {
-  background: rgba(185, 28, 28, 0.45) !important;
-  border-color: #f87171 !important;
-  color: #fff !important;
+  background: #991b1b !important;
+  color: #ffffff !important;
+  border-color: #7f1d1d !important;
 }
