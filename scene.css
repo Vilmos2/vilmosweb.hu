@@ -584,134 +584,151 @@ input[type="email"] {
 }
 
 /* =========================================================
-   WHITE MARBLE TEMPLE NAVBAR WITH FLUTED COLUMNS & GREEK KEY
+   SINGLE-LINE GLASSMORPHISM MARBLE NAVBAR WITH THICK COLUMNS
    ========================================================= */
 .glass-nav {
   display: flex !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
   position: relative !important;
-  padding: 14px 42px !important;
-  border-radius: 6px !important;
-  /* Veined White & Ivory Marble Surface */
-  background:
-    linear-gradient(125deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 239, 228, 0.92) 48%, rgba(232, 224, 208, 0.95) 100%) !important;
-  border-top: 3px solid #b8860b !important;
-  border-bottom: 4px solid #b8860b !important;
+  padding: 12px 58px !important;
+  border-radius: 10px !important;
+  /* Translucent Frosted Marble Glassmorphism */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 252, 245, 0.22) 0%,
+    rgba(235, 225, 205, 0.14) 50%,
+    rgba(255, 250, 240, 0.20) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  border: 1px solid rgba(255, 243, 214, 0.32) !important;
+  border-top: 2px solid rgba(212, 175, 55, 0.75) !important;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.75) !important;
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.45),
-    inset 0 2px 4px rgba(255, 255, 255, 0.9),
-    inset 0 -3px 6px rgba(168, 145, 102, 0.35) !important;
+    0 10px 32px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
 
-/* Left & Right Carved Marble Fluted Columns (Oszlopok) */
+/* Fatter Left & Right Carved Marble Fluted Columns (Oszlopok) */
 .glass-nav::before,
 .glass-nav::after {
   content: "" !important;
   position: absolute !important;
-  top: -6px !important;
-  bottom: -6px !important;
-  width: 24px !important;
-  /* Vertical Fluted Marble Grooves + Top/Bottom Capital & Base */
+  top: -7px !important;
+  bottom: -7px !important;
+  width: 36px !important;
+  /* Gold Top/Bottom Temple Capitals + Wide Vertical Fluted Marble Grooves */
   background:
     linear-gradient(to bottom,
-      #d4af37 0%, #fff8dc 6%, #c59b27 12%,
-      transparent 12%, transparent 88%,
-      #c59b27 88%, #fff8dc 94%, #d4af37 100%
+      #d4af37 0%, #fffbeb 7%, #b8860b 14%,
+      transparent 14%, transparent 86%,
+      #b8860b 86%, #fffbeb 93%, #d4af37 100%
     ),
     repeating-linear-gradient(
       90deg,
-      #e6dfd1 0px,
-      #ffffff 3px,
-      #bfb5a2 6px
+      rgba(235, 228, 214, 0.92) 0px,
+      rgba(255, 255, 255, 0.96) 4px,
+      rgba(186, 175, 155, 0.9) 8px
     ) !important;
-  border: 1px solid #a67c00 !important;
-  border-radius: 3px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  border: 1.5px solid #b8860b !important;
+  border-radius: 4px !important;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    inset 0 0 6px rgba(255, 255, 255, 0.6) !important;
   filter: none !important;
   opacity: 1 !important;
 }
 
 .glass-nav::before {
-  left: 8px !important;
+  left: 10px !important;
 }
 
 .glass-nav::after {
-  right: 8px !important;
+  right: 10px !important;
 }
 
-/* Carved Stone Brand Title */
+/* Single-Line Carved Brand Title */
 .nav-brand {
   font-family: Georgia, "Times New Roman", serif !important;
-  letter-spacing: 2.5px !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 2px !important;
   text-transform: uppercase !important;
   font-weight: 800 !important;
-  color: #2c2418 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  color: #fffdf7 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55) !important;
+  white-space: nowrap !important;
 }
 
 .nav-brand span {
-  background: linear-gradient(135deg, #b8860b, #8b6508) !important;
+  background: linear-gradient(135deg, #fde047, #d4af37) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
+/* Single-Line Menu Links Row */
 .nav-list {
   display: flex !important;
+  flex-direction: row !important;
   align-items: center !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
   gap: 6px !important;
 }
 
-/* Dark Bronze / Ink Carved Menu Links */
 .nav-link {
   font-family: Georgia, "Times New Roman", serif !important;
-  letter-spacing: 1.4px !important;
+  letter-spacing: 1.2px !important;
   text-transform: uppercase !important;
-  font-size: 0.8rem !important;
+  font-size: 0.78rem !important;
   font-weight: 700 !important;
-  color: #3b3020 !important;
-  padding: 7px 12px !important;
-  border-radius: 4px !important;
+  color: #f8f3e6 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+  padding: 7px 11px !important;
+  border-radius: 6px !important;
   border: 1px solid transparent !important;
+  white-space: nowrap !important;
   transition: all 0.25s ease !important;
 }
 
 .nav-link:hover {
-  color: #8b6508 !important;
-  background: rgba(184, 134, 11, 0.12) !important;
-  border-color: rgba(184, 134, 11, 0.4) !important;
+  color: #fde047 !important;
+  background: rgba(255, 248, 225, 0.14) !important;
+  border-color: rgba(212, 175, 55, 0.45) !important;
 }
 
 .nav-link.aktiv-link {
-  color: #fffdf7 !important;
-  background: linear-gradient(135deg, #b8860b, #8b6508) !important;
-  border-color: #6e4f05 !important;
-  box-shadow: 0 3px 10px rgba(139, 101, 8, 0.35) !important;
+  color: #1f1709 !important;
+  text-shadow: none !important;
+  background: linear-gradient(135deg, #fde047, #ca8a04) !important;
+  border-color: #fef08a !important;
+  box-shadow: 0 3px 12px rgba(212, 175, 55, 0.45) !important;
 }
 
-/* Gold Engraved User Badge */
+/* Frosted Gold User Badge */
 #logged-user-badge {
   font-family: Georgia, "Times New Roman", serif !important;
   letter-spacing: 1px !important;
   text-transform: uppercase !important;
-  font-size: 0.76rem !important;
+  font-size: 0.74rem !important;
   font-weight: 700 !important;
-  color: #5c4308 !important;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(184, 134, 11, 0.18)) !important;
-  border: 1px solid #b8860b !important;
-  border-radius: 4px !important;
+  color: #fde047 !important;
+  background: rgba(212, 175, 55, 0.18) !important;
+  border: 1px solid rgba(253, 224, 71, 0.5) !important;
+  border-radius: 6px !important;
+  padding: 6px 11px !important;
+  white-space: nowrap !important;
 }
 
-/* Terracotta / Crimson Logout Link */
+/* Frosted Crimson Logout Button */
 .logout-nav-btn {
-  color: #8b1e1e !important;
-  background: rgba(185, 28, 28, 0.1) !important;
-  border: 1px solid rgba(185, 28, 28, 0.35) !important;
+  color: #fecaca !important;
+  background: rgba(185, 28, 28, 0.28) !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
 }
 
 .logout-nav-btn:hover {
-  background: #991b1b !important;
+  background: rgba(220, 38, 38, 0.65) !important;
   color: #ffffff !important;
-  border-color: #7f1d1d !important;
+  border-color: #fca5a5 !important;
 }
