@@ -767,3 +767,78 @@ input[type="email"] {
   color: #ffffff !important;
   border-color: #fca5a5 !important;
 }
+
+/* =========================================================
+   OLYMPUS HOME HERO & STAT CARDS (GREEK MYTHOLOGY STYLE)
+   ========================================================= */
+.olympus-hero {
+  position: relative;
+  border-top: 2px solid rgba(212, 175, 55, 0.7) !important;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.7) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 252, 245, 0.16) 0%,
+    rgba(25, 21, 16, 0.45) 100%
+  ) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 248, 220, 0.25) !important;
+}
+
+.olympus-badge {
+  font-family: Georgia, "Times New Roman", serif !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+  font-size: 0.78rem !important;
+  color: #fde047 !important;
+  background: rgba(212, 175, 55, 0.18) !important;
+  border: 1px solid rgba(212, 175, 55, 0.55) !important;
+}
+
+.olympus-title {
+  font-family: Georgia, "Times New Roman", serif !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+.olympus-gold {
+  background: linear-gradient(135deg, #fef08a, #d4af37) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.olympus-btn-gold {
+  font-family: Georgia, "Times New Roman", serif !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  font-size: 0.85rem !important;
+  color: #1a1409 !important;
+  background: linear-gradient(135deg, #fde047, #ca8a04) !important;
+  border: 1px solid #fef08a !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4) !important;
+}
+
+.olympus-btn-marble {
+  font-family: Georgia, "Times New Roman", serif !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  font-size: 0.85rem !important;
+  color: #fffdf7 !important;
+  background: rgba(255, 250, 240, 0.14) !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+}
+
+.olympus-btn-marble:hover {
+  background: rgba(212, 175, 55, 0.22) !important;
+  color: #fde047 !important;
+}
+
+.olympus-stat {
+  border-top: 2px solid rgba(212, 175, 55, 0.65) !important;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.65) !important;
+  background: linear-gradient(145deg, rgba(255, 252, 245, 0.14), rgba(20, 17, 13, 0.4)) !important;
+}
+
+.olympus-stat h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: #fde047 !important;
+  letter-spacing: 1px !important;
+}
