@@ -637,6 +637,51 @@ input[type="email"] {
 .glass-nav::after {
   right: 10px !important;
 }
+/* Pure CSS 3D Greek Marble Columns (No URLs so extensions won't strip it) */
+.glass-nav::before,
+.glass-nav::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -10px !important;
+  bottom: -10px !important;
+  width: 38px !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(50, 40, 25, 0.55) 0%,
+      rgba(255, 255, 255, 0.5) 30%,
+      rgba(255, 255, 255, 0.08) 58%,
+      rgba(40, 30, 15, 0.65) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #8b6508 0%, #fde047 5%, #b8860b 10%, #fffbeb 14%, #9a7209 17%,
+      transparent 17%, transparent 83%,
+      #9a7209 83%, #fffbeb 86%, #b8860b 90%, #fde047 95%, #6e4f05 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #d6ccb8 0px,
+      #ffffff 4px,
+      #a89c86 8px,
+      #8c806a 10px
+    ) !important;
+  border-top: 4px solid #fde047 !important;
+  border-bottom: 4px solid #b8860b !important;
+  border-left: 1px solid #8b6508 !important;
+  border-right: 1px solid #6e4f05 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65) !important;
+  opacity: 1 !important;
+}
+
+.glass-nav::before {
+  left: 12px !important;
+}
+
+.glass-nav::after {
+  right: 12px !important;
+}
 
 /* Compact Single-Line Brand Title */
 .nav-brand {
