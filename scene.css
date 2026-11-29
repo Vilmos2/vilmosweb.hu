@@ -612,58 +612,30 @@ input[type="email"] {
 }
 
 /* 3D Cylindrical Marble Columns with Stepped Wider Top & Bottom Feet */
+/* True Flared Top & Bottom Feet 3D Greek Marble Column */
 .glass-nav::before,
 .glass-nav::after {
   content: "" !important;
   position: absolute !important;
-  top: -10px !important;
-  bottom: -10px !important;
-  width: 34px !important;
-  /* Layer 1: Cylindrical 3D Light-to-Shadow Curve
-     Layer 2: Stepped Gold/Marble Capital (Top) & Plinth Foot (Bottom)
-     Layer 3: Deep Carved Fluted Grooves */
-  background:
-    linear-gradient(
-      90deg,
-      rgba(60, 48, 30, 0.55) 0%,
-      rgba(255, 255, 255, 0.45) 28%,
-      rgba(255, 255, 255, 0.1) 55%,
-      rgba(45, 35, 20, 0.65) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      #8b6508 0%, #fde047 4%, #b8860b 8%, #fffbeb 11%, #9a7209 14%,
-      transparent 14%, transparent 86%,
-      #9a7209 86%, #fffbeb 89%, #b8860b 92%, #fde047 96%, #6e4f05 100%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #cfc5b2 0px,
-      #ffffff 3px,
-      #a89c86 6px,
-      #8c806a 8px
-    ) !important;
-  border-left: 1px solid #8b6508 !important;
-  border-right: 1px solid #6e4f05 !important;
-  border-radius: 3px !important;
-  /* Stepped Wider "Fatter Feet" Top & Bottom Plinths + Deep 3D Drop Shadow */
-  box-shadow:
-    0 -5px 0 5px #d4af37,
-    0 -6px 0 6px #6e4f05,
-    0 5px 0 5px #c59b27,
-    0 6px 0 6px #523a03,
-    0 10px 20px rgba(0, 0, 0, 0.65),
-    inset 0 0 8px rgba(0, 0, 0, 0.35) !important;
-  filter: none !important;
-  opacity: 1 !important;
+  top: -12px !important;
+  bottom: -12px !important;
+  width: 46px !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 60 100' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%238c7a5b'/><stop offset='30%' stop-color='%23fffdf7'/><stop offset='65%' stop-color='%23d8ccb4'/><stop offset='100%' stop-color='%235e503a'/></linearGradient><linearGradient id='gold' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%238b6508'/><stop offset='35%' stop-color='%23fef08a'/><stop offset='70%' stop-color='%23d4af37'/><stop offset='100%' stop-color='%235c4004'/></linearGradient></defs><rect x='2' y='0' width='56' height='6' rx='1' fill='url(%23gold)'/><rect x='6' y='6' width='48' height='6' rx='1' fill='url(%23g)'/><rect x='11' y='12' width='38' height='76' fill='url(%23g)'/><line x1='18' y1='13' x2='18' y2='87' stroke='%236e5d44' stroke-width='2'/><line x1='26' y1='13' x2='26' y2='87' stroke='%236e5d44' stroke-width='2'/><line x1='34' y1='13' x2='34' y2='87' stroke='%236e5d44' stroke-width='2'/><line x1='42' y1='13' x2='42' y2='87' stroke='%236e5d44' stroke-width='2'/><rect x='6' y='88' width='48' height='6' rx='1' fill='url(%23g)'/><rect x='2' y='94' width='56' height='6' rx='1' fill='url(%23gold)'/></svg>") !important;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) !important;
 }
 
 .glass-nav::before {
-  left: 16px !important;
+  left: 10px !important;
 }
 
 .glass-nav::after {
-  right: 16px !important;
+  right: 10px !important;
 }
 
 /* Compact Single-Line Brand Title */
