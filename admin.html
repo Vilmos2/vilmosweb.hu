@@ -217,6 +217,27 @@
           <button onclick="openAdminLink('gsc')" class="cmd-btn">📈 Search Console</button>
         </div>
       </section>
+      <!-- 10. BATTERY & POWER MONITOR -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>🔋 Akkumulátor &amp; Tápellátás</h3>
+        </div>
+        <div>
+          <div class="info-line"><span>Töltöttségi szint:</span><strong id="bat-level">Lekérés...</strong></div>
+          <div class="info-line"><span>Töltési állapot:</span><strong id="bat-charging">Lekérés...</strong></div>
+          <div class="info-line"><span>Hátralévő idő:</span><strong id="bat-time">-</strong></div>
+          <div class="info-line"><span>Energiatakarékos mód:</span><strong id="bat-mode" style="color: #4ade80;">Normál</strong></div>
+        </div>
+      </section>
+
+      <!-- 11. ADMIN QUICK NOTES -->
+      <section class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>📝 Admin Gyorsjegyzet</h3>
+          <span id="admin-note-status" style="font-size: 0.75rem; color: #fde047;">Mentve</span>
+        </div>
+        <textarea id="admin-scratchpad" placeholder="Írj ide gyors admin jegyzeteket, IP-ket vagy teendőket..." style="width: 100%; height: 95px; resize: none; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 8px; padding: 9px 11px; color: #fff; font-size: 0.84rem; font-family: inherit;"></textarea>
+      </section>
 
       <!-- 5. SSL & DOMAIN SECURITY -->
       <section class="glass-card panel-card">
@@ -415,6 +436,50 @@
       if (links[target]) {
         logEvent(`Külső admin felület megnyitása: ${target}`);
         window.open(links[target], '_blank');
+      }
+    }
+    async function loadBatteryAndNotes() {
+      if ('getBattery' in navigator) {
+        try {
+          const bat = await navigator.getBattery();
+          const updateBat = () => {
+            const pct = Math.round(bat.level * 100);
+            const lvlEl = document.getElementById('bat-level');
+            const chgEl = document.getElementById('bat-charging');
+            const timeEl = document.getElementById('bat-time');
+            const modeEl = document.getElementById('bat-mode');
+            if (lvlEl) {
+              lvlEl.textContent = pct + '%';
+              lvlEl.style.color = pct <= 25 ? '#f87171' : (pct <= 50 ? '#facc15' : '#4ade80');
+            }
+            if (chgEl) chgEl.textContent = bat.charging ? '⚡ Töltés alatt' : 'Akkumulátorról fut';
+            if (timeEl) {
+              const sec = bat.charging ? bat.chargingTime : bat.dischargingTime;
+              timeEl.textContent = (sec && isFinite(sec)) ? `${Math.round(sec / 60)} perc` : 'Számítás...';
+            }
+            if (modeEl) {
+              modeEl.textContent = pct <= 20 && !bat.charging ? 'Alacsony töltöttség!' : 'Normál';
+              modeEl.style.color = pct <= 20 && !bat.charging ? '#f87171' : '#4ade80';
+            }
+          };
+          updateBat();
+          bat.addEventListener('levelchange', updateBat);
+          bat.addEventListener('chargingchange', updateBat);
+        } catch (e) {
+          document.getElementById('bat-level').textContent = 'Nem támogatott';
+        }
+      } else {
+        document.getElementById('bat-level').textContent = 'Asztali / Védett';
+      }
+
+      const pad = document.getElementById('admin-scratchpad');
+      const status = document.getElementById('admin-note-status');
+      if (pad) {
+        pad.value = localStorage.getItem('vilmosweb_admin_notes') || '';
+        pad.addEventListener('input', () => {
+          localStorage.setItem('vilmosweb_admin_notes', pad.value);
+          if (status) status.textContent = 'Mentve ✓';
+        });
       }
     }
 
