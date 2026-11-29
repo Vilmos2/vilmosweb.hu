@@ -178,17 +178,21 @@ function remMasolas() {
 // DASHBOARD INITIALIZATION
 // =========================================================
 window.addEventListener('DOMContentLoaded', () => {
-    // 0. Show logged-in user badge in navbar
+  // 0. Show logged-in user badge in navbar & link Admin to admin.html
   const userBadge = document.getElementById('logged-user-badge');
   if (userBadge) {
     const currentUser = sessionStorage.getItem('vilmosweb_current_user') || 'Vendég';
     if (currentUser.toLowerCase() === 'admin') {
-      userBadge.textContent = '🌐 Admin';
-      userBadge.style.color = '#facc15';
-      userBadge.style.borderColor = 'rgba(250, 204, 21, 0.4)';
-      userBadge.style.background = 'rgba(250, 204, 21, 0.14)';
+      userBadge.innerHTML = `<span style="filter: sepia(1) saturate(5) hue-rotate(5deg) brightness(1.15);">👤</span> Admin`;
+      userBadge.style.color = '#fde047';
+      userBadge.style.cursor = 'pointer';
+      userBadge.title = 'Admin Network Control Panel megnyitása';
+      userBadge.onclick = () => {
+        window.location.href = 'admin.html';
+      };
     } else {
       userBadge.textContent = `👤 ${currentUser}`;
+      userBadge.style.cursor = 'default';
     }
   }
 
